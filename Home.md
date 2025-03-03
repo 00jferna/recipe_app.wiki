@@ -1,11 +1,11 @@
 ## Welcome to my Recipe App wiki!
 
-[API Docs](./API-Docs.md)
+[API Docs](./API-Docs)
 
-[MVP](./MVP.md)
+[MVP](./MVP)
 
-[Schema](./Schema.md)
+[Schema](./Schema)
 
-[User Stories](./User-Stories.md)
+[User Stories](./User-Stories)
 
-[Wireframes](./Wireframes.md)
+[Wireframes](./Wireframes)
