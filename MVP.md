@@ -35,4 +35,4 @@ Shopping list will contain:
 - Name
 - Description
 - Ingredients
-- Quanity
+- Quantity
