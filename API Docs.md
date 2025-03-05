@@ -237,3 +237,49 @@ user's information.
     ```
 
 ---
+
+## RECIPES (_/api/recipes_)
+
+### Get all Recipes
+
+Returns all Recipes
+
+- Require Authentication: false
+- Request
+  - Method: GET
+  - URL: /api/recipes
+  - Body: none
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+
+    - Content-Type: application/json
+    - Body:
+
+    ```json
+    {
+      "Recipes": [
+        {
+          "name": "Recipe 1",
+          "desc": "Notes on Recipe 1",
+          "cat": "Breakfast",
+          "serving": "",
+          "ingredients": {},
+          "tools": {},
+          "instrustions": {},
+          "picture": {}
+        },
+        {
+          "name": "Recipe 2",
+          "desc": "Notes on Recipe 2",
+          "cat": "Snack",
+          "serving": "",
+          "ingredients": {},
+          "tools": {},
+          "instrustions": {},
+          "picture": {}
+        }
+      ]
+    }
+    ```
