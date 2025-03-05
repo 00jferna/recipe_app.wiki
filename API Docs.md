@@ -486,3 +486,7 @@ Deletes a Recipe specified by Recipe ID
 ---
 
 ## Ingredients (_/api/ingredients_)
+
+### Get Ingredient List
+
+Returns Ingredient list by specified Recipe ID
