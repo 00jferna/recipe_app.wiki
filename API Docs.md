@@ -6,12 +6,10 @@ All endpoints that require a current user to be logged in.
 
 - Request: endpoints that require authentication
 - Error Response: Require authentication
-
   - Status Code: 401
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "Authentication required",
@@ -26,12 +24,10 @@ correct role(s) or permission(s).
 
 - Request: endpoints that require proper authorization
 - Error Response: Require proper authorization
-
   - Status Code: 403
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "Forbidden",
@@ -49,18 +45,15 @@ Returns the information about the current user that is logged in.
 
 - Require Authentication: true
 - Request
-
   - Method: GET
   - URL: /api/auth
   - Body: none
 
 - Successful Response
-
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "user": {
@@ -77,13 +70,11 @@ information.
 
 - Require Authentication: true
 - Request
-
   - Method: POST
   - URL: /api/auth/login
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "username": "user1",
@@ -92,7 +83,6 @@ information.
     ```
 
 - Successful Response
-
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
@@ -108,12 +98,10 @@ information.
     ```
 
 - Error Response: Invalid credentials
-
   - Status Code: 401
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "Invalid credentials",
@@ -122,12 +110,10 @@ information.
     ```
 
 - Error response: Body validation errors
-
   - Status Code: 400
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "Validation error",
@@ -145,18 +131,15 @@ Logs out the current user.
 
 - Require Authentication: false
 - Request
-
   - Method: GET
   - URL: /api/auth/logout
   - Body: none
 
 - Successful Response
-
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "User logged out"
@@ -170,13 +153,11 @@ user's information.
 
 - Require Authentication: false
 - Request
-
   - Method: POST
   - URL: /api/auth/signup
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "username": "user1",
@@ -186,12 +167,10 @@ user's information.
     ```
 
 - Successful Response
-
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "id": 1,
@@ -201,12 +180,10 @@ user's information.
     ```
 
 - Error response: User already exists with the specified username
-
   - Status Code: 403
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "User already exists",
@@ -219,12 +196,10 @@ user's information.
     ```
 
 - Error response: Body validation errors
-
   - Status Code: 400
   - Headers:
     - Content-Type: application/json
   - Body:
-
     ```json
     {
       "message": "Validation error",
@@ -249,53 +224,101 @@ Returns all Recipes
   - Method: GET
   - URL: /api/recipes
   - Body: none
-- Successful Response
 
+- Successful Response
   - Status Code: 200
   - Headers:
-
     - Content-Type: application/json
-    - Body:
-
+  - Body:
     ```json
     {
-      "Recipes": [
+      "Recipes": {
         {
-          "name": "Recipe 1",
-          "desc": "Notes on Recipe 1",
-          "cat": "Breakfast",
-          "picture": {}
-        },
-        {
-          "name": "Recipe 2",
-          "desc": "Notes on Recipe 2",
-          "cat": "Snack",
-          "picture": {}
+            "1":{
+            "id": 1,
+            "name": "Recipe 1",
+            "desc": "Notes on Recipe 1",
+            "cat": "Breakfast",
+            "picture": {}
+            },
+            "2":{
+            "id": 2,
+            "name": "Recipe 2",
+            "desc": "Notes on Recipe 2",
+            "cat": "Snack",
+            "picture": {}
+            }
         }
-      ]
+      }
+    }
+    ```
+
+- Error Response: Couldn't find the Recipe list
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Recipe list couldn't be found",
+      "statusCode": 404
     }
     ```
 
 ### Get Recipe details
 
-Returns specified recipe details
+Returns details of a Recipe specified by Recipe ID
 
 - Require Authentication: false
 - Request
   - Method: GET
   - URL: /api/recipes/:id
   - Body: none
-- Successful Response
 
+- Successful Response
   - Status Code: 200
   - Headers:
-
     - Content-Type: application/json
-    - Body:
-
+  - Body:
     ```json
     {
-      "Recipe": {
+      "id": 1,
+      "name": "Recipe 1",
+      "desc": "Notes on Recipe 1",
+      "cat": "Breakfast",
+      "serving_size": "",
+      "ingredients": "",
+      "tools": "",
+      "instructions": "",
+      "picture": {}
+    }
+    ```
+
+- Error Response: Couldn't find a Recipe with the speicifed id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Recipe couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create Recipe
+
+Creates and returns new Recipe
+
+- Require Authentication: true
+- Request
+  - Method: POST
+  - URL: /api/recipes/create
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
         "name": "Recipe 1",
         "desc": "Notes on Recipe 1",
         "cat": "Breakfast",
@@ -304,21 +327,37 @@ Returns specified recipe details
         "tools": "",
         "instructions": "",
         "picture": {}
-      }
     }
     ```
 
-- Error Response: Couldn't find a Recipe with the speicifed id
-
-  - Status Code: 404
+- Successful Response
+  - Status Code: 200
   - Headers:
-
     - Content-Type: application/json
-    - Body:
-
+  - Body:
     ```json
     {
-      "message": "Recipe couldn't be found",
-      "statusCode": 404
+      "id": 1,
+      "name": "Recipe 1",
+      "desc": "Notes on Recipe 1",
+      "cat": "Breakfast",
+      "serving_size": "",
+      "ingredients": "",
+      "tools": "",
+      "instructions": "",
+      "picture": {}
+    }
+    ```
+
+- Error Response: Body validation error
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
     }
     ```
