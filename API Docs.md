@@ -264,22 +264,61 @@ Returns all Recipes
           "name": "Recipe 1",
           "desc": "Notes on Recipe 1",
           "cat": "Breakfast",
-          "serving": "",
-          "ingredients": {},
-          "tools": {},
-          "instrustions": {},
           "picture": {}
         },
         {
           "name": "Recipe 2",
           "desc": "Notes on Recipe 2",
           "cat": "Snack",
-          "serving": "",
-          "ingredients": {},
-          "tools": {},
-          "instrustions": {},
           "picture": {}
         }
       ]
+    }
+    ```
+
+### Get Recipe details
+
+Returns specified recipe details
+
+- Require Authentication: false
+- Request
+  - Method: GET
+  - URL: /api/recipes/:id
+  - Body: none
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+
+    - Content-Type: application/json
+    - Body:
+
+    ```json
+    {
+      "Recipe": {
+        "name": "Recipe 1",
+        "desc": "Notes on Recipe 1",
+        "cat": "Breakfast",
+        "serving_size": "",
+        "ingredients": "",
+        "tools": "",
+        "instructions": "",
+        "picture": {}
+      }
+    }
+    ```
+
+- Error Response: Couldn't find a Recipe with the speicifed id
+
+  - Status Code: 404
+  - Headers:
+
+    - Content-Type: application/json
+    - Body:
+
+    ```json
+    {
+      "message": "Recipe couldn't be found",
+      "statusCode": 404
     }
     ```
