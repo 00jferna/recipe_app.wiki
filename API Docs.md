@@ -45,6 +45,7 @@ Returns the information about the current user that is logged in.
 
 - Require Authentication: true
 - Request
+
   - Method: GET
   - URL: /api/auth
   - Body: none
@@ -70,6 +71,7 @@ information.
 
 - Require Authentication: true
 - Request
+
   - Method: POST
   - URL: /api/auth/login
   - Headers:
@@ -83,6 +85,7 @@ information.
     ```
 
 - Successful Response
+
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
@@ -98,6 +101,7 @@ information.
     ```
 
 - Error Response: Invalid credentials
+
   - Status Code: 401
   - Headers:
     - Content-Type: application/json
@@ -131,6 +135,7 @@ Logs out the current user.
 
 - Require Authentication: false
 - Request
+
   - Method: GET
   - URL: /api/auth/logout
   - Body: none
@@ -153,6 +158,7 @@ user's information.
 
 - Require Authentication: false
 - Request
+
   - Method: POST
   - URL: /api/auth/signup
   - Headers:
@@ -167,6 +173,7 @@ user's information.
     ```
 
 - Successful Response
+
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
@@ -180,6 +187,7 @@ user's information.
     ```
 
 - Error response: User already exists with the specified username
+
   - Status Code: 403
   - Headers:
     - Content-Type: application/json
@@ -221,11 +229,13 @@ Returns all Recipes
 
 - Require Authentication: false
 - Request
+
   - Method: GET
   - URL: /api/recipes
   - Body: none
 
 - Successful Response
+
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
@@ -271,11 +281,13 @@ Returns details of a Recipe specified by Recipe ID
 
 - Require Authentication: false
 - Request
+
   - Method: GET
   - URL: /api/recipes/:id
   - Body: none
 
 - Successful Response
+
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
@@ -312,6 +324,7 @@ Creates and returns new Recipe
 
 - Require Authentication: true
 - Request
+
   - Method: POST
   - URL: /api/recipes/create
   - Headers:
@@ -319,18 +332,19 @@ Creates and returns new Recipe
   - Body:
     ```json
     {
-        "name": "Recipe 1",
-        "desc": "Notes on Recipe 1",
-        "cat": "Breakfast",
-        "serving_size": "",
-        "ingredients": "",
-        "tools": "",
-        "instructions": "",
-        "picture": {}
+      "name": "Recipe 1",
+      "desc": "Notes on Recipe 1",
+      "cat": "Breakfast",
+      "serving_size": "",
+      "ingredients": "",
+      "tools": "",
+      "instructions": "",
+      "picture": {}
     }
     ```
 
 - Successful Response
+
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
@@ -361,3 +375,114 @@ Creates and returns new Recipe
       "errors": {}
     }
     ```
+
+### Update Recipe
+
+Updates and returns details of a Recipe specified by Recipe ID
+
+- Require Authentication: true
+- Require Authorization: true
+- Request
+
+  - Method: PUT
+  - URL: /api/recipes/:id
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "name": "Recipe 1",
+      "desc": "Notes on Recipe 1",
+      "cat": "Breakfast",
+      "serving_size": "",
+      "ingredients": "",
+      "tools": "",
+      "instructions": "",
+      "picture": {}
+    }
+    ```
+
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "id": 1,
+      "name": "Recipe 1",
+      "desc": "Notes on Recipe 1",
+      "cat": "Breakfast",
+      "serving_size": "",
+      "ingredients": "",
+      "tools": "",
+      "instructions": "",
+      "picture": {}
+    }
+    ```
+- Error Response: Couldn't find a Recipe with the speicifed id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Recipe couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+- Error Response: Body validation error
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+### Delete Recipe
+
+Deletes a Recipe specified by Recipe ID
+
+- Require Authentication: true
+- Require Authorization: true
+- Request
+
+  - Method: DELETE
+  - URL: /api/recipes/:id
+  - Body: none
+
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "id": 1,
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+- Error Response: Couldn't find a Recipe with the speicifed id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Recipe couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+---
+
+## Ingredients (_/api/ingredients_)
